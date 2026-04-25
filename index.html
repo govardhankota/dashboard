@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ParkIQ Riverton — MRP Dashboard Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<div id="deck">
+
+<!-- ═══════════════════════════════════════════════
+     SLIDE 1 — COVER + PROBLEM STATEMENT
+     Clear explanation of problems faced by Riverton
+═══════════════════════════════════════════════ -->
+<div class="slide active" id="s1">
+  <div class="orb s1o1"></div>
+  <div class="orb s1o2"></div>
+
+  <div class="s1-inner">
+
+    <!-- LEFT: Title + Links -->
+    <div class="s1L">
+      <div class="s1-eyebrow">
+        <span class="s1-badge">MRP Final Report</span>
+        <span class="s1-course">City of Riverton · Parking Modernization · Case Study 1</span>
+      </div>
+      <div class="s1h">PARK<span>IQ</span><br/>RIVERTON</div>
+      <div class="s1-tagline">
+        Riverton's parking system has been running on outdated infrastructure
+        for over a decade. Residents wait days for permits, officers issue
+        wrongful citations daily, and $108K in fines go uncollected every year.
+        This report analyzes the root causes and presents a measurable solution.
+      </div>
+      <div class="s1-stats">
+        <div class="sst"><div class="sv">50K</div><div class="sl">Transactions</div></div>
+        <div class="sdiv"></div>
+        <div class="sst"><div class="sv">3</div><div class="sl">Data Tables</div></div>
+        <div class="sdiv"></div>
+        <div class="sst"><div class="sv">8</div><div class="sl">Zones</div></div>
+        <div class="sdiv"></div>
+        <div class="sst"><div class="sv">9</div><div class="sl">Stakeholders</div></div>
+      </div>
+      <div class="links-wrap">
+        <div class="lbl-mini">Live Dashboard Links</div>
+        <a class="dlink" href="https://govardhankota.github.io/ParkIQ-Riverton/" target="_blank">
+          <span class="dbadge" style="background:var(--orange)">SOLUTION APP</span>
+          <span>ParkIQ Riverton — Live Platform</span>
+          <span class="durl">ParkIQ-Riverton</span>
+        </a>
+        <a class="dlink" href="https://app.powerbi.com/view?r=eyJrIjoiZWI1ZGY5NTMtYWI5Yi00OTYyLTg0MTMtNDQwMzNmODliMGZjIiwidCI6ImNiMGNiZDgzLTU4ZGQtNDVhNS1hYWViLTc5Y2M0NDBmYjAzOCIsImMiOjF9" target="_blank">
+          <span class="dbadge" style="background:#f59e0b;color:#000">POWER BI</span>
+          <span>Original Problem Dashboard</span>
+          <span class="durl">app.powerbi.com · Riverton KPI Dashboard</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- RIGHT: Problem Statement -->
+    <div class="s1R">
+      <div class="s1R-head">
+        <div class="s1R-title">The Problem Riverton Faces</div>
+        <div class="s1R-sub">Four systemic failures identified in the parking operation are all traceable to a legacy system built for a city half Riverton's current size.</div>
+      </div>
+
+      <div class="prob">
+        <div class="prob-icon">⏳</div>
+        <div>
+          <div class="prob-title">Permit Processing Takes Up to Days</div>
+          <div class="prob-body">Residents submit applications through paper forms or a basic online form that feeds into spreadsheets then wait nearly 5 days for approval. Basic permits that should take minutes take days because there is no automated workflow. Businesses, contractors, and university affiliates suffer even more with temporary permits that the system cannot issue efficiently.</div>
+          <span class="prob-badge pb-r">Impact: 8,990 expired permits in dataset causes Resident dissatisfaction</span>
+        </div>
+      </div>
+
+      <div class="prob">
+        <div class="prob-icon">📡</div>
+        <div>
+          <div class="prob-title">Enforcement Devices Receive Data Hours Late</div>
+          <div class="prob-body">Officers patrol with outdated handheld devices that receive permit updates through batch uploads sometimes 6+ hours after a permit was approved. As one officer stated: <em style="color:rgba(255,255,255,.6)">"Sometimes we ticket a car and later find out the permit office approved a request earlier that morning…but our devices don't show it yet."</em> This creates 3,511 sync failures in the audit data — directly causing 261 wrongful citations.</div>
+          <span class="prob-badge pb-r">Impact: 28.5% of all appeals approved as wrongful</span>
+        </div>
+      </div>
+
+      <div class="prob">
+        <div class="prob-icon">📄</div>
+        <div>
+          <div class="prob-title">Duplicate Records & Data Quality Failures</div>
+          <div class="prob-body">Because the system provides no confirmation after submission, residents resubmit applications creating 1,488 duplicate records. With departments using disconnected spreadsheets, reconciling data between Parking, Finance and IT is unreliable. Only 82.4% of audit records are clean; the rest are pending, under review, or duplicated.</div>
+          <span class="prob-badge pb-a">Impact: $108K uncollected. Finance reconciliation failures</span>
+        </div>
+      </div>
+
+      <div class="prob">
+        <div class="prob-icon">🏙️</div>
+        <div>
+          <div class="prob-title">Inconsistent Enforcement Across 8 Zones</div>
+          <div class="prob-body">Business owners in the downtown area report inconsistent enforcement  some blocks are over-cited while others have no patrol presence. Without real-time zone occupancy data and patrol routing tools, enforcement is reactive and uneven. Zones Z005 (Riverfront) and Z007 (Student Housing) lead transaction volume at 6,387 and 6,340 records but lack proportional oversight.</div>
+          <span class="prob-badge pb-b">Impact: Community tension. 11,401 violations across 8 zones</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="s1foot">
+    <div class="s1fl">MRP Final Submission · Independent Consultant Report · City of Riverton Parking Modernization</div>
+   
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SLIDE 2 — DATA 1 DASHBOARD & INSIGHTS
+     Left: Power BI iframe + open link
+     Right: KPIs + what it shows + insights
+═══════════════════════════════════════════════ -->
+<div class="slide" id="s2">
+  <div class="orb s2o"></div>
+  <div class="s2-wrap">
+
+    <!-- LEFT: Power BI iframe -->
+    <div class="s2L">
+      <div class="s2L-top">
+        <div class="tag">Slide 2 · Data 1 — Original Problem Dashboard</div>
+        <div class="H" style="font-size:clamp(22px,2.8vw,38px);color:white;">POWER BI DASHBOARD</div>
+        <div class="sub">Original problem dashboard showing KPIs, violation distribution, zone volumes, appeals, and sensor occupancy — built from the raw Riverton dataset.</div>
+      </div>
+      <div class="iframe-wrap">
+        <span class="iframe-label">POWER BI · LIVE</span>
+        <iframe
+          src="https://app.powerbi.com/view?r=eyJrIjoiZWI1ZGY5NTMtYWI5Yi00OTYyLTg0MTMtNDQwMzNmODliMGZjIiwidCI6ImNiMGNiZDgzLTU4ZGQtNDVhNS1hYWViLTc5Y2M0NDBmYjAzOCIsImMiOjF9"
+          allowfullscreen
+          title="Riverton Parking Power BI Dashboard">
+        </iframe>
+        <button class="iframe-overlay-btn" onclick="window.open('https://app.powerbi.com/view?r=eyJrIjoiZWI1ZGY5NTMtYWI5Yi00OTYyLTg0MTMtNDQwMzNmODliMGZjIiwidCI6ImNiMGNiZDgzLTU4ZGQtNDVhNS1hYWViLTc5Y2M0NDBmYjAzOCIsImMiOjF9','_blank')">
+          ↗ Open Full Screen
+        </button>
+      </div>
+    </div>
+
+    <!-- RIGHT: What it shows + Insights -->
+    <div class="s2R">
+
+      <!-- 5 KPI cards matching Power BI exactly -->
+      <div>
+        <div style="font-size:9.5px;font-weight:600;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.45rem;">5 KPIs shown in the Power BI Dashboard</div>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;margin-bottom:.6rem;">
+          <div class="kbox" style="text-align:center"><div class="kv" style="font-size:16px;color:white">50K</div><div class="kl">Total Transactions</div></div>
+          <div class="kbox a" style="text-align:center"><div class="kv a" style="font-size:16px">0.18</div><div class="kl">Payment Compliance</div></div>
+          <div class="kbox" style="text-align:center"><div class="kv" style="font-size:16px;color:white">4</div><div class="kl">Appeal Statuses</div></div>
+          <div class="kbox o" style="text-align:center"><div class="kv o" style="font-size:16px">647K</div><div class="kl">Total Fines</div></div>
+          <div class="kbox r" style="text-align:center"><div class="kv r" style="font-size:16px">0.93</div><div class="kl">Sync Rate</div></div>
+        </div>
+      </div>
+
+      <!-- What the charts show — referencing screenshots exactly -->
+      <div class="cc">
+        <div class="cct">What the 6 charts in the dashboard visualize</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.3rem;">
+          <div style="font-size:9px;color:rgba(255,255,255,.45);line-height:1.55;padding:.4rem .5rem;background:rgba(255,255,255,.02);border-radius:5px;border:1px solid rgba(255,255,255,.05)">
+            <div style="color:white;font-weight:600;margin-bottom:2px">📈 Transactions by Zone</div>
+            Line chart — Z005 Riverfront leads at 6,387, Z007 Student Housing 2nd at 6,340. Z003 is lowest at 6,090. Shows enforcement load is unevenly distributed.
+          </div>
+          <div style="font-size:9px;color:rgba(255,255,255,.45);line-height:1.55;padding:.4rem .5rem;background:rgba(255,255,255,.02);border-radius:5px;border:1px solid rgba(255,255,255,.05)">
+            <div style="color:white;font-weight:600;margin-bottom:2px">📊 Violation Type Distribution</div>
+            Horizontal bar — Expired Meter 3.17K (largest), Overtime Parking 2.33K, No Permit 2.14K, Improper 1.63K, Restricted 1.24K, Loading Zone 0.91K.
+          </div>
+          <div style="font-size:9px;color:rgba(255,255,255,.45);line-height:1.55;padding:.4rem .5rem;background:rgba(255,255,255,.02);border-radius:5px;border:1px solid rgba(255,255,255,.05)">
+            <div style="color:white;font-weight:600;margin-bottom:2px">💳 Violations by Payment Status</div>
+            Bar chart — No Fine 39K (dominant), Paid 9K, Unpaid 2K, Partial 1K. Shows most records generate no revenue and collection is critically low.
+          </div>
+          <div style="font-size:9px;color:rgba(255,255,255,.45);line-height:1.55;padding:.4rem .5rem;background:rgba(255,255,255,.02);border-radius:5px;border:1px solid rgba(255,255,255,.05)">
+            <div style="color:white;font-weight:600;margin-bottom:2px">⚖️ Appeals Overview</div>
+            Waterfall chart — Rejected 337, Pending 318, Approved 261, Total 916. Approved = wrongful citations. 28.5% approval rate is the key failure signal.
+          </div>
+          <div style="font-size:9px;color:rgba(255,255,255,.45);line-height:1.55;padding:.4rem .5rem;background:rgba(255,255,255,.02);border-radius:5px;border:1px solid rgba(255,255,255,.05)">
+            <div style="color:white;font-weight:600;margin-bottom:2px">🅿️ Sensor Occupancy</div>
+            Bar chart — Occupied ~45K spaces vs Vacant ~5K. 91.25% occupancy rate shows zones are near capacity, yet payment compliance is only 0.18.
+          </div>
+          <div style="font-size:9px;color:rgba(255,255,255,.45);line-height:1.55;padding:.4rem .5rem;background:rgba(255,255,255,.02);border-radius:5px;border:1px solid rgba(255,255,255,.05)">
+            <div style="color:white;font-weight:600;margin-bottom:2px">📋 Transaction Table (Page 2)</div>
+            Filterable table with Transaction_ID, Vehicle_ID, Permit_ID, Zone, Start/End times, Status and Fine_Amount — plus buttons for New Permit and New Citation.
+          </div>
+        </div>
+      </div>
+
+      <!-- Key insights -->
+      <div>
+        <div style="font-size:9.5px;font-weight:600;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.4rem;">Key Insights Drawn from the Dashboard</div>
+        <div class="ib">
+          <div class="ibt">🔴 Sync Rate 0.93 directly explains 28.5% wrongful appeal rate</div>
+          <div class="ibb">The KPI row shows Sync Rate at 0.93 wchich means 7% of records failed to sync. The Appeals Overview chart makes the consequence visible: 261 out of 916 appeals are Approved, meaning officers cited residents who had valid permits their devices hadn't received yet. These two KPIs tell the same story from opposite ends.</div>
+        </div>
+        <div class="ib">
+          <div class="ibt">🟠 Payment Compliance 0.18 despite 91.25% sensor occupancy</div>
+          <div class="ibb">The Sensor Occupancy chart shows zones are nearly full yet the Payment Compliance KPI is only 0.18 (18 cents collected per dollar owed). High zone usage is not translating into revenue. The Violations by Payment Status bar confirms this, 39K records carry No Fine, meaning the system is generating activity but not enforcement revenue.</div>
+        </div>
+        <div class="ib">
+          <div class="ibt">🔵 Expired Meter at 3.17K signals a real-time information failure</div>
+          <div class="ibb">In the Violation Type Distribution, Expired Meter leads all categories by 840 cases over Overtime Parking. This pattern means drivers are not receiving live meter status — and officers lack tools to distinguish an expired meter from a payment that just went through. Both problems are solved by real-time data integration.</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SLIDE 3 — SOLUTION APP
+     Left: ParkIQ iframe
+     Right: Features + Decision-making + Tutorial
+═══════════════════════════════════════════════ -->
+<div class="slide" id="s3">
+  <div class="orb s3o"></div>
+  <div class="s3-wrap">
+
+    <!-- LEFT: ParkIQ iframe -->
+    <div class="s3L">
+      <div class="s3L-header">
+        <div class="tag">Slide 3 · Proposed Solution Application</div>
+        <div class="H" style="font-size:clamp(22px,2.8vw,38px);color:white;">PARKIQ PLATFORM</div>
+        
+      </div>
+      <div class="s3-iframe-wrap">
+        <span class="s3-iframe-label">LIVE APP · GITHUB PAGES</span>
+        <iframe
+          src="https://govardhankota.github.io/ParkIQ-Riverton/"
+          allowfullscreen
+          title="ParkIQ Riverton Solution App">
+        </iframe>
+        <a class="s3-open-btn" href="https://govardhankota.github.io/ParkIQ-Riverton/" target="_blank">
+          ↗ Open Full Screen
+        </a>
+      </div>
+    </div>
+
+    <!-- RIGHT: Description + Decision-making -->
+    <div class="s3R">
+      <div>
+        <div style="font-size:10px;font-weight:600;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem;">What the App Does</div>
+        <div class="feat-grid">
+          <div class="fc"><div class="fci">📊</div><div class="fct">Command Center</div><div class="fcb">Live KPIs from all 3 tables. Monthly violation trends, sync health alerts and zone volume computed from real CSV data.</div></div>
+          <div class="fc"><div class="fci">⚡</div><div class="fct">Permit Lookup</div><div class="fcb">Officers verify any vehicle's permit before citing eliminating wrongful citations at the source.</div></div>
+          <div class="fc"><div class="fci">🔄</div><div class="fct">Sync Monitor</div><div class="fcb">Tracks Data_Sync_Status per system. Permit updates reach officers in under 30 seconds.</div></div>
+          <div class="fc"><div class="fci">⚖️</div><div class="fct">Appeal Management</div><div class="fcb">Filter 916 real appeal records. One-click Approve/Reject with instant KPI update.</div></div>
+        </div>
+      </div>
+
+      <div class="dm">
+        <div class="dmt">How This Supports Decision-Making</div>
+        <div class="dmb">
+          <strong style="color:white">Deputy City Manager</strong> — opens Reports tab for one-page executive KPI summary. No more waiting for inter-departmental email chains. Decisions backed by live data.<br/><br/>
+          <strong style="color:white">Enforcement Officer (switch to 🚔 role)</strong> — enters a Vehicle ID in Permit Lookup before citing. A green confirmation appears if the permit is active making wrongful citations structurally impossible with current data.<br/><br/>
+          <strong style="color:white">Permit Staff</strong> — filters Appeals page by Pending status. Processes all 318 outstanding cases in one session instead of searching across disconnected spreadsheets.<br/><br/>
+          <strong style="color:white">Finance / IT</strong> — monitors payment compliance and data quality scores live. Identifies the $108K collection gap and triggers action without manual reconciliation.
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:10px;font-weight:600;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.4rem;">Quick Tutorial — How to Use</div>
+        <div class="steps">
+          <div class="step"><div class="st"><strong>Open the live link</strong> — platform loads automatically. No login required. Use the iFrame on the left or open full screen.</div></div>
+          <div class="step"><div class="st"><strong>Select a role</strong> (top bar) — City Admin, Ops Manager, Permit Staff, or Officer. Sidebar updates for that stakeholder.</div></div>
+          <div class="step"><div class="st"><strong>Dashboard tab</strong> — review all KPIs. Click the red sync alert to go directly to the failure source.</div></div>
+          <div class="step"><div class="st"><strong>Violations tab</strong> — filter by zone, type or appeal status. Enter any Vehicle ID to verify permit before issuing citation.</div></div>
+          <div class="step"><div class="st"><strong>Appeals tab</strong> — filter Pending, click Approve or Reject. KPI counts update immediately.</div></div>
+          <div class="step"><div class="st"><strong>Switch to 🚔 Officer</strong> in Data Sync to use the Permit Lookup tool and view today's citation log.</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SLIDE 4 — COMPARISON DASHBOARD
+     AS-IS vs TO-BE with charts + storytelling
+═══════════════════════════════════════════════ -->
+<div class="slide" id="s4">
+  <div class="orb s4o"></div>
+  <div class="s4-wrap">
+
+    <div class="s4h">
+      <div class="tag">Slide 4 · Comparison Dashboard — Before -After </div>
+      <div style="display:flex;align-items:baseline;gap:1.1rem;flex-wrap:wrap;">
+        <div class="H" style="font-size:clamp(26px,3.2vw,44px);color:white;">BEFORE vs AFTER IMPLEMENTATION</div>
+        <div class="sub">Simulated improvements based on real dataset KPIs  projected outcomes after ParkIQ platform replaces Riverton's legacy system</div>
+      </div>
+    </div>
+
+    <div class="cg">
+      <div class="cmp"><div class="cl">Permit Processing Time</div><div class="crow"><span class="cb">4.7d</span><span class="carr">→</span><span class="ca">4.2HRS</span></div><span class="cd">↓ 96% faster</span></div>
+      <div class="cmp"><div class="cl">Data Sync Failure Rate</div><div class="crow"><span class="cb">7.0%</span><span class="carr">→</span><span class="ca">0.8%</span></div><span class="cd">↓ 89% fewer failures</span></div>
+      <div class="cmp"><div class="cl">Wrongful Appeal Rate</div><div class="crow"><span class="cb">28.5%</span><span class="carr">→</span><span class="ca">7.0%</span></div><span class="cd">↓ 75% reduction</span></div>
+      <div class="cmp"><div class="cl">Duplicate Records</div><div class="crow"><span class="cb">1,488</span><span class="carr">→</span><span class="ca">~75</span></div><span class="cd">↓ 95% reduction</span></div>
+      <div class="cmp"><div class="cl">Uncollected Revenue</div><div class="crow"><span class="cb">$108K</span><span class="carr">→</span><span class="ca">~$22K</span></div><span class="cd">↑ $86K recovered</span></div>
+      <div class="cmp"><div class="cl">Clean Data Records</div><div class="crow"><span class="cb">82.4%</span><span class="carr">→</span><span class="ca">97.8%</span></div><span class="cd">↑ +15.4 pts</span></div>
+    </div>
+
+    <div class="c3">
+      <div class="cc" style="display:flex;flex-direction:column">
+        <div class="cct">Sync Failures — Before vs After</div>
+        <div style="flex:1;position:relative;min-height:0"><canvas id="ch_sc"></canvas></div>
+      </div>
+      <div class="cc" style="display:flex;flex-direction:column">
+        <div class="cct">Appeal Outcomes — Before vs After</div>
+        <div style="flex:1;position:relative;min-height:0"><canvas id="ch_ac"></canvas></div>
+      </div>
+      <div class="cc" style="display:flex;flex-direction:column">
+        <div class="cct">Revenue Recovery ($K) — Before vs After</div>
+        <div style="flex:1;position:relative;min-height:0"><canvas id="ch_rc"></canvas></div>
+      </div>
+    </div>
+
+    <div class="s3story">
+      <div class="sc">
+        <div class="scn">96%</div>
+        <div class="sct">Processing time eliminated</div>
+        <div class="scb">The case study identifies multi-day permit processing as the #1 resident complaint. Digitizing intake removes paper forms and batch spreadsheets. Real-time digital workflow means same-day approvals — resolving the problem structurally, not just procedurally.</div>
+      </div>
+      <div class="sc">
+        <div class="scn">$86K</div>
+        <div class="sct">Annual revenue recovered</div>
+        <div class="scb">The $108K collection gap comes from disconnected payment systems with no follow-up automation. A unified payment portal with automated reminders recovers $86K annually — the platform pays for itself in Year 1 purely from revenue recovery, before counting staff time savings.</div>
+      </div>
+      <div class="sc">
+        <div class="scn">21.5 pts</div>
+        <div class="sct">Drop in wrongful citation rate</div>
+        <div class="scb">261 wrongful citations in the AS-IS data trace directly to the sync failures identified in the case study narrative. Real-time permit sync projects the wrongful appeal rate from 28.5% down to 7% — restoring community trust and eliminating Riverton's largest source of public disputes.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- /deck -->
+
+<!-- NAVIGATION -->
+<div id="nav">
+  <button class="nb" onclick="prev()">‹</button>
+  <div class="nd on" onclick="go(0)"></div>
+  <div class="nd" onclick="go(1)"></div>
+  <div class="nd" onclick="go(2)"></div>
+  <div class="nd" onclick="go(3)"></div>
+  <span id="ctr">1 / 4</span>
+  <button class="nb" onclick="next()">›</button>
+</div>
+
+<script src="slides.js"></script>
+
+</body>
+</html>
